@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react";
+import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { dummyData } from "@/lib/dummy-data";
 import {
@@ -11,13 +11,14 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from "@/components/ui/chart"
-import { Pie, PieChart } from "recharts";
+import { Pie, PieChart, Cell } from "recharts";
 import { cn } from "@/lib/utils";
 
 const chartData = Object.entries(dummyData.channels).map(([key, value]) => ({
     channel: key,
     label: key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
     inquiries: value.inquiries,
+    fill: `var(--color-${key})`
 }));
 
 const chartConfig = {
@@ -55,6 +56,16 @@ export function ChannelBreakdown({ className }: { className?: string }) {
     return chartData.reduce((acc, curr) => acc + curr.inquiries, 0);
   }, []);
   
+  // Prevent server-side rendering of the chart
+  const [isClient, setIsClient] = React.useState(false)
+  React.useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+  if (!isClient) {
+    return null;
+  }
+
   return (
     <Card className={cn("border bg-card/50 backdrop-blur-lg flex flex-col", className)}>
       <CardHeader>
@@ -78,6 +89,9 @@ export function ChannelBreakdown({ className }: { className?: string }) {
               innerRadius={60}
               strokeWidth={2}
             >
+              {chartData.map((entry) => (
+                <Cell key={`cell-${entry.channel}`} fill={entry.fill} />
+              ))}
             </Pie>
             <ChartLegend
               content={<ChartLegendContent nameKey="label" />}

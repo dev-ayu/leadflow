@@ -1,5 +1,4 @@
 import { CampaignComposer } from "@/components/dashboard/campaign-composer";
-import { RecentCampaigns } from "@/components/dashboard/recent-campaigns";
 
 export default function CampaignsPage() {
   return (
@@ -13,7 +12,6 @@ export default function CampaignsPage() {
         </p>
       </div>
       <CampaignComposer />
-      <RecentCampaigns />
     </div>
   );
 }
