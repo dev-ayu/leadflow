@@ -1,104 +1,49 @@
 "use client"
 
-import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { dummyData } from "@/lib/dummy-data";
-import {
-  ChartContainer,
-  ChartConfig,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart"
-import { Pie, PieChart, Cell } from "recharts";
 import { cn } from "@/lib/utils";
+import { Instagram, MessageSquare, Phone, Globe, Facebook, Milestone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-const chartData = Object.entries(dummyData.channels).map(([key, value]) => ({
+const channelData = Object.entries(dummyData.channels).map(([key, value]) => ({
     channel: key,
     label: key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
     inquiries: value.inquiries,
-    fill: `var(--color-${key})`
 }));
 
-const chartConfig = {
-  inquiries: {
-    label: "Inquiries",
-  },
-  instagram: {
-    label: "Instagram",
-    color: "hsl(var(--chart-1))",
-  },
-  tiktok: {
-    label: "TikTok",
-    color: "hsl(var(--chart-2))",
-  },
-  facebook: {
-    label: "Facebook",
-    color: "hsl(var(--chart-3))",
-  },
-  google_business_profile: {
-    label: "Google Business",
-    color: "hsl(var(--chart-4))",
-  },
-  phone_calls: {
-    label: "Phone Calls",
-    color: "hsl(var(--chart-5))",
-  },
-  forms: {
-    label: "Forms",
-    color: "hsl(var(--accent))",
-  },
-} satisfies ChartConfig
+const channelIcons: Record<string, LucideIcon> = {
+    instagram: Instagram,
+    tiktok: MessageSquare,
+    facebook: Facebook,
+    google_business_profile: Globe,
+    phone_calls: Phone,
+    forms: Milestone,
+};
+
 
 export function ChannelBreakdown({ className }: { className?: string }) {
-  const totalInquiries = React.useMemo(() => {
-    return chartData.reduce((acc, curr) => acc + curr.inquiries, 0);
-  }, []);
-  
-  // Prevent server-side rendering of the chart
-  const [isClient, setIsClient] = React.useState(false)
-  React.useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  if (!isClient) {
-    return null;
-  }
-
   return (
-    <Card className={cn("border bg-card/50 backdrop-blur-lg flex flex-col", className)}>
+    <Card className={cn("border bg-card/50 backdrop-blur-lg", className)}>
       <CardHeader>
         <CardTitle>Channel Breakdown</CardTitle>
         <CardDescription>Inquiries by channel for the last 30 days.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 flex items-center justify-center pb-6">
-        <ChartContainer
-          config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
-        >
-          <PieChart>
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
-            />
-            <Pie
-              data={chartData}
-              dataKey="inquiries"
-              nameKey="label"
-              innerRadius={60}
-              strokeWidth={2}
-            >
-              {chartData.map((entry) => (
-                <Cell key={`cell-${entry.channel}`} fill={entry.fill} />
-              ))}
-            </Pie>
-            <ChartLegend
-              content={<ChartLegendContent nameKey="label" />}
-              className="-mt-4"
-            />
-          </PieChart>
-        </ChartContainer>
+      <CardContent>
+        <div className="space-y-4">
+          {channelData.map((item) => {
+            const Icon = channelIcons[item.channel] || Milestone;
+            return (
+              <div key={item.channel} className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Icon className="h-5 w-5 text-muted-foreground" />
+                  <span className="font-medium">{item.label}</span>
+                </div>
+                <span className="font-bold text-lg">{item.inquiries.toLocaleString()}</span>
+              </div>
+            );
+          })}
+        </div>
       </CardContent>
     </Card>
   );

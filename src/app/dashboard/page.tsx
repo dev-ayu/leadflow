@@ -1,6 +1,7 @@
 import { KpiGrid } from "@/components/dashboard/kpi-grid";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
 import { DateRangePicker } from "@/components/dashboard/date-range-picker";
+import { CampaignComposer } from "@/components/dashboard/campaign-composer";
 
 export default function DashboardPage() {
   return (
