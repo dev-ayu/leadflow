@@ -56,7 +56,7 @@ export function CampaignComposer() {
           <Rocket className="h-6 w-6 text-primary" />
           Campaign Composer
         </CardTitle>
-        <CardDescription>Create and launch an instant email or SMS reactivation campaign.</CardDescription>
+        <CardDescription>Create and launch a new campaign.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>

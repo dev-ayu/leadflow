@@ -92,7 +92,6 @@ export function RecentCampaigns() {
     <Card className="border bg-card/50 backdrop-blur-lg">
       <CardHeader>
         <CardTitle>Recent Campaigns</CardTitle>
-        <CardDescription>Review the performance of your latest campaigns.</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>

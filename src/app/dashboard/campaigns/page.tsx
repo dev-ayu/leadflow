@@ -7,9 +7,6 @@ export default function CampaignsPage() {
         <h1 className="text-4xl font-black tracking-tighter font-headline">
           Campaigns
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Create and manage your campaigns.
-        </p>
       </div>
       <CampaignComposer />
     </div>

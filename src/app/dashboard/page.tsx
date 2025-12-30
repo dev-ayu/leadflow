@@ -2,6 +2,7 @@ import { KpiGrid } from "@/components/dashboard/kpi-grid";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
 import { DateRangePicker } from "@/components/dashboard/date-range-picker";
 import { CampaignComposer } from "@/components/dashboard/campaign-composer";
+import { RecentCampaigns } from "@/components/dashboard/recent-campaigns";
 
 export default function DashboardPage() {
   return (
@@ -9,11 +10,8 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div className="space-y-1">
           <h1 className="text-4xl font-black tracking-tighter font-headline">
-            LeadFlow Gravity
+            Dashboard
           </h1>
-          <p className="text-muted-foreground text-lg">
-            Never miss a client. Capture. Book. Repeat.
-          </p>
         </div>
         <DateRangePicker />
       </div>

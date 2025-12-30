@@ -1,5 +1,6 @@
 "use client"
 
+import React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { dummyData } from "@/lib/dummy-data";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,6 @@ export function ChannelBreakdown({ className }: { className?: string }) {
     <Card className={cn("border bg-card/50 backdrop-blur-lg", className)}>
       <CardHeader>
         <CardTitle>Channel Breakdown</CardTitle>
-        <CardDescription>Inquiries by channel for the last 30 days.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

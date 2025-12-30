@@ -5,9 +5,6 @@ export default function SettingsPage() {
         <h1 className="text-4xl font-black tracking-tighter font-headline">
           Settings
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Manage your settings.
-        </p>
       </div>
     </div>
   );

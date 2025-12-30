@@ -5,9 +5,6 @@ export default function IntegrationsPage() {
         <h1 className="text-4xl font-black tracking-tighter font-headline">
           Integrations
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Manage your integrations.
-        </p>
       </div>
     </div>
   );
