@@ -1,17 +1,21 @@
 import { KpiGrid } from "@/components/dashboard/kpi-grid";
 import { ActivityFeed } from "@/components/dashboard/activity-feed";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
+import { DateRangePicker } from "@/components/dashboard/date-range-picker";
 
 export default function DashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in-50">
-      <div className="space-y-1">
-        <h1 className="text-4xl font-black tracking-tighter font-headline">
-          LeadFlow Gravity
-        </h1>
-        <p className="text-muted-foreground text-lg">
-          Never miss a client. Capture. Book. Repeat.
-        </p>
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+        <div className="space-y-1">
+          <h1 className="text-4xl font-black tracking-tighter font-headline">
+            LeadFlow Gravity
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            Never miss a client. Capture. Book. Repeat.
+          </p>
+        </div>
+        <DateRangePicker />
       </div>
 
       <KpiGrid />
