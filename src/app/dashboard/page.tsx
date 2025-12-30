@@ -1,6 +1,7 @@
 import { KpiGrid } from "@/components/dashboard/kpi-grid";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
 import { DateRangePicker } from "@/components/dashboard/date-range-picker";
+import { RecentCampaigns } from "@/components/dashboard/recent-campaigns";
 
 export default function DashboardPage() {
   return (
@@ -19,7 +20,12 @@ export default function DashboardPage() {
 
       <KpiGrid />
 
-      <ChannelBreakdown />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
+          <RecentCampaigns />
+        </div>
+        <ChannelBreakdown />
+      </div>
     </div>
   );
 }
