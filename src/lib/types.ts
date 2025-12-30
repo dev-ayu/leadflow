@@ -14,11 +14,12 @@ export type ChannelStats = {
 };
 
 export type Channels = {
-  phone: ChannelStats;
   instagram: ChannelStats;
+  tiktok: ChannelStats;
   facebook: ChannelStats;
-  google_maps: ChannelStats;
-  website_form: ChannelStats;
+  google_business_profile: ChannelStats;
+  phone_calls: ChannelStats;
+  forms: ChannelStats;
 };
 
 export type Activity = {

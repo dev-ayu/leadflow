@@ -1,5 +1,4 @@
 import { KpiGrid } from "@/components/dashboard/kpi-grid";
-import { ActivityFeed } from "@/components/dashboard/activity-feed";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
 import { DateRangePicker } from "@/components/dashboard/date-range-picker";
 
@@ -20,10 +19,7 @@ export default function DashboardPage() {
 
       <KpiGrid />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        <ActivityFeed className="lg:col-span-2" />
-        <ChannelBreakdown />
-      </div>
+      <ChannelBreakdown />
     </div>
   );
 }

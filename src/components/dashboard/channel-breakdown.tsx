@@ -24,25 +24,29 @@ const chartConfig = {
   inquiries: {
     label: "Inquiries",
   },
-  phone: {
-    label: "Phone",
-    color: "hsl(var(--chart-1))",
-  },
   instagram: {
     label: "Instagram",
+    color: "hsl(var(--chart-1))",
+  },
+  tiktok: {
+    label: "TikTok",
     color: "hsl(var(--chart-2))",
   },
   facebook: {
     label: "Facebook",
     color: "hsl(var(--chart-3))",
   },
-  google_maps: {
-    label: "Google Maps",
+  google_business_profile: {
+    label: "Google Business",
     color: "hsl(var(--chart-4))",
   },
-  website_form: {
-    label: "Website Form",
+  phone_calls: {
+    label: "Phone Calls",
     color: "hsl(var(--chart-5))",
+  },
+  forms: {
+    label: "Forms",
+    color: "hsl(var(--accent))",
   },
 } satisfies ChartConfig
 

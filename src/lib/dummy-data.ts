@@ -10,11 +10,12 @@ export const dummyData: DummyData = {
     avg_response_time_s: 48,
   },
   channels: {
-    phone: { inquiries: 3200, replied: 1786, booked: 932 },
-    instagram: { inquiries: 850, replied: 672, booked: 410 },
-    facebook: { inquiries: 420, replied: 330, booked: 140 },
-    google_maps: { inquiries: 250, replied: 200, booked: 80 },
-    website_form: { inquiries: 101, replied: 33, booked: 3 },
+    instagram: { inquiries: 1250, replied: 1100, booked: 600 },
+    tiktok: { inquiries: 950, replied: 800, booked: 350 },
+    facebook: { inquiries: 720, replied: 600, booked: 280 },
+    google_business_profile: { inquiries: 680, replied: 550, booked: 210 },
+    phone_calls: { inquiries: 550, replied: 480, booked: 180 },
+    forms: { inquiries: 200, replied: 150, booked: 50 },
   },
   recent_activity: [
     { ts: "2025-12-30T11:02:00Z", channel:"instagram", lead:"Maya R.","action":"msg_received","excerpt":"Do you do lip flip?","lead_id":"ig_9931" },
