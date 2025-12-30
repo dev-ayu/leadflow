@@ -1,6 +1,7 @@
+
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { dummyData } from "@/lib/dummy-data";
 import { useForm } from "react-hook-form";
@@ -8,13 +9,12 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-import { Rocket, Eye, Mail, MessageSquare } from "lucide-react";
+import { Rocket, Eye, Mail } from "lucide-react";
 
 const formSchema = z.object({
-  channel: z.enum(["sms", "email", "both"]),
+  channel: z.enum(["email"]),
   audience: z.string(),
   templateId: z.string(),
   subject: z.string(),
@@ -25,7 +25,7 @@ export function CampaignComposer() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      channel: "both",
+      channel: "email",
       audience: "new_leads",
       templateId: dummyData.campaign_templates[0].id,
       subject: dummyData.campaign_templates[0].subject,
@@ -56,35 +56,11 @@ export function CampaignComposer() {
           <Rocket className="h-6 w-6 text-primary" />
           Campaign Composer
         </CardTitle>
-        <CardDescription>Create and launch a new campaign.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-6">
-              <FormField
-                control={form.control}
-                name="channel"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Channel</FormLabel>
-                    <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex items-center gap-4">
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <RadioGroupItem value="sms" id="sms" />
-                        <FormLabel htmlFor="sms">SMS</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <RadioGroupItem value="email" id="email" />
-                        <FormLabel htmlFor="email">Email</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <RadioGroupItem value="both" id="both" />
-                        <FormLabel htmlFor="both">Both</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
-                  </FormItem>
-                )}
-              />
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
@@ -158,10 +134,6 @@ export function CampaignComposer() {
                         <h4 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><Mail className="h-4 w-4"/> Email Preview</h4>
                         <p className="text-sm font-bold mt-2">{form.watch("subject")}</p>
                         <p className="text-sm mt-1 text-muted-foreground">{form.watch("body").replace('{{first_name}}', 'Jane').replace('{{service}}', 'service').replace('{{booking_link}}', 'your-booking-link.com')}</p>
-                    </div>
-                    <div className="p-4 rounded-lg bg-background">
-                        <h4 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><MessageSquare className="h-4 w-4"/> SMS Preview</h4>
-                        <p className="text-sm mt-1 text-muted-foreground">{form.watch("body").replace('{{first_name}}', 'John').replace('{{service}}', 'service').replace('{{booking_link}}', 'your-booking-link.com')}</p>
                     </div>
                 </div>
             </div>
