@@ -1,3 +1,6 @@
+import { CampaignComposer } from "@/components/dashboard/campaign-composer";
+import { RecentCampaigns } from "@/components/dashboard/recent-campaigns";
+
 export default function CampaignsPage() {
   return (
     <div className="space-y-8 animate-in fade-in-50">
@@ -6,9 +9,11 @@ export default function CampaignsPage() {
           Campaigns
         </h1>
         <p className="text-muted-foreground text-lg">
-          Manage your campaigns.
+          Create and manage your campaigns.
         </p>
       </div>
+      <CampaignComposer />
+      <RecentCampaigns />
     </div>
   );
 }

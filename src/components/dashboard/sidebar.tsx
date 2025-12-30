@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Megaphone,
-  Users,
   Plug,
   Settings,
-  History,
   Bot,
   ChevronLeft,
   ChevronRight,
@@ -20,10 +18,8 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/dashboard/campaigns", icon: Megaphone, label: "Campaigns" },
-  { href: "/dashboard/leads", icon: Users, label: "Leads" },
   { href: "/dashboard/integrations", icon: Plug, label: "Integrations" },
   { href: "/dashboard/settings", icon: Settings, label: "Settings" },
-  { href: "/dashboard/changelog", icon: History, label: "Changelog" },
 ];
 
 export default function DashboardSidebar() {
