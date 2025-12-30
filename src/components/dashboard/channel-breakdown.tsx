@@ -1,6 +1,6 @@
 "use client"
 
-import * as React from "react";
+import React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { dummyData } from "@/lib/dummy-data";
 import {
