@@ -19,11 +19,11 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "#", icon: Megaphone, label: "Campaigns" },
-  { href: "#", icon: Users, label: "Leads" },
-  { href: "#", icon: Plug, label: "Integrations" },
-  { href: "#", icon: Settings, label: "Settings" },
-  { href: "#", icon: History, label: "Changelog" },
+  { href: "/dashboard/campaigns", icon: Megaphone, label: "Campaigns" },
+  { href: "/dashboard/leads", icon: Users, label: "Leads" },
+  { href: "/dashboard/integrations", icon: Plug, label: "Integrations" },
+  { href: "/dashboard/settings", icon: Settings, label: "Settings" },
+  { href: "/dashboard/changelog", icon: History, label: "Changelog" },
 ];
 
 export default function DashboardSidebar() {

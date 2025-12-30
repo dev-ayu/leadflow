@@ -3,7 +3,6 @@ import { ActivityFeed } from "@/components/dashboard/activity-feed";
 import { ChannelBreakdown } from "@/components/dashboard/channel-breakdown";
 import { CampaignComposer } from "@/components/dashboard/campaign-composer";
 import { RecentCampaigns } from "@/components/dashboard/recent-campaigns";
-import { ChangelogPanel } from "@/components/dashboard/changelog-panel";
 
 export default function DashboardPage() {
   return (
@@ -28,8 +27,6 @@ export default function DashboardPage() {
         <CampaignComposer />
         <RecentCampaigns />
       </div>
-
-      <ChangelogPanel />
     </div>
   );
 }
